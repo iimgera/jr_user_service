@@ -12,7 +12,7 @@ Database
     create database example_db character set utf8 collate utf8_unicode_ci;
     
     #postgres
-    CREATE DATABASE "example_db"
+    CREATE DATABASE "esi_service"
     WITH OWNER "root"
     ENCODING 'UTF8'
     LC_COLLATE = 'en_US.UTF-8'
@@ -90,5 +90,15 @@ Run cron job
     0 0 1 * * cd /docker/letsencrypt-docker-nginx/src/production/project_name && docker-compose run --rm --entrypoint "certbot renew --force-renewal" certbot >> /var/log/letsencrypt-renew.log 2>&1
     0 0 1 * * cd /docker/letsencrypt-docker-nginx/src/production/project_name && docker-compose run --rm certbot certbot renew --force-renewal >> /var/log/letsencrypt-renew.log 2>&1
 
+Alembic
 
+    alembic revision --autogenerate -m "some message"
+    alembic upgrade head
+    alembic downgrade -1
+    alembic history --verbose
+    alembic current
+    alembic show <revision>
+    alembic branches
+    alembic merge <revision1> <revision2> -m "merge message"
+    alembic stamp head
 

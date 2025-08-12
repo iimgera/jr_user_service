@@ -5,8 +5,7 @@ from sqlalchemy.ext.asyncio import create_async_engine, AsyncEngine
 from sqlalchemy.pool import NullPool
 from src.core.config import settings
 from src.database.base import Base
-from src.apps.user.model import User  # Import models
-from src.apps.notification.model import Notification  # Import models
+from src.apps.esi.model import EsiUser, EsiToken
 
 # Alembic Config object
 config = context.config

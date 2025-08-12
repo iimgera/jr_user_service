@@ -1,5 +1,4 @@
 # For migrating the database
-aio-pika==9.5.5              # For RabbitMQ messaging
 alembic==1.13.3              # Database migrations
 
 fastapi==0.109.1

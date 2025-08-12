@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from src.core.config import settings
 
-from src.apps.user import router as user_v1
+from src.apps.esi import router as esi_v1
 
 # Disable docs in production
 if settings.IS_PRODUCTION:
@@ -16,7 +16,7 @@ else:
     )
 
 # Include versioned routers
-app.include_router(user_v1.router, prefix="/api/v1")
+app.include_router(esi_v1.router, prefix="/api/v1")
 
 # CORS settings
 allowed_origins = settings.ALLOWED_ORIGINS.split(",") if settings.ALLOWED_ORIGINS else []
